@@ -1,0 +1,120 @@
+
+<!DOCTYPE HTML>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content='width=device-width,initial-scale=1.0'>
+        <style>
+            div.container {
+                background-color: azure;
+                margin: 0 auto;
+                width: 70vw;
+                padding: 25px;
+            }
+            div.contain {
+                display: flex;
+                justify-content: space-between;
+                background-color: lightgray;
+                padding: 10px;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+            span.copy {
+                cursor: pointer;
+            }
+            .fancy {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: aqua;
+                color: white;
+                font-size: 20px;
+                font-weight: bold;
+                padding: 20px;
+            }
+        </style>
+        <script src="https://kit.fontawesome.com/1fc3ebbd76.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+       <div class="container">
+        <div class="contain"><span>HTML</span><span class="copy">Copy code <i class="fa-regular fa-copy"></i></span></div>
+        Yes — there are mobile code editors that you can use on your phone or tablet that offer features similar to VS Code (like syntax highlighting, multiple languages, Git support, etc.). However, none of them are the full official VS Code app yet, so they’re more like mobile-friendly code editors/IDEs rather than exact clones of the desktop experience. 
+TechBloat
++1
+
+Here are some of the best options you can try:
+
+📱 Top Mobile Code Editors (VS Code-Like Experience)
+🧠 Editors That Feel Most Like VS Code
+
+1. Acode (Android)
+
+Powerful mobile editor with syntax highlighting for 100+ languages
+
+Plugin support, built-in file manager, Git integration, previews, and more
+
+Many users say it’s the closest “VS Code-like” experience on Android
+
+Works well with external keyboards and tablets too 
+Zapier
+
+2. Spck Code Editor (Android & iOS)
+
+Good support for web languages (HTML, CSS, JS, TypeScript, JSX/TSX)
+
+Git integration for cloning and managing repos
+
+Live preview makes it handy for web development 
+
+       </div>
+        <div class="container" style="margin-top: 28px;">
+        <div class="contain"><span>HTML</span><span class="copy">Copy code <i class="fa-regular fa-copy"></i></span></div>
+        Yes — there are mobile code editors that you can use on your phone or tablet that offer features similar to VS Code (like syntax highlighting, multiple languages, Git support, etc.). However, none of them are the full official VS Code app yet, so they’re more like mobile-friendly code editors/IDEs rather than exact clones of the desktop experience. 
+TechBloat
++1
+
+Here are some of the best options you can try:
+
+📱 Top Mobile Code Editors (VS Code-Like Experience)
+🧠 Editors That Feel Most Like VS Code
+
+1. Acode (Android)
+
+Powerful mobile editor with syntax highlighting for 100+ languages
+        </div>
+       <script>
+        let experim = true;
+        const copies = document.querySelectorAll('span.copy');
+
+        copies.forEach(copy => {
+            copy.addEventListener('click', () => {
+                const codeText = copy.closest('div.container');
+                let clone = codeText.cloneNode(true);
+                clone.querySelector('div.contain').remove();
+                const codeTextContent = clone.innerText;
+                const copied = document.createElement('span');
+                copied.innerHTML =  `Copied! <i class="fa-solid fa-check"></i>`
+                copy.replaceWith(copied);
+                const message = document.createElement('div');
+                message.innerHTML = 'Code copied to clipboard!';
+                message.classList.add('fancy');
+                document.body.append(message);
+                if (experim) {
+                    setTimeout(() => {
+                        message.remove();
+                    }, 2000);
+                } 
+
+                navigator.clipboard.writeText(codeTextContent).then(() => {
+                    setTimeout(() => {
+                        copied.replaceWith(copy);
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            });
+        });
+       </script>
+    </body>
+</html>
